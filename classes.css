@@ -1,0 +1,350 @@
+@font-face {
+  font-family: 'ICA Rubrik Black';
+  src: url('ICARubrik-Black.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* === NAVBAR === */
+/* === NAVBAR (Always visible after banner scroll) === */
+
+
+/* Make navbar visible when user scrolls 100px down */
+body.scrolled .main-header {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  width: 130px;
+  height: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #000);
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3em;
+  color: #FFD700;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar ul li a:hover {
+  color: #fff;
+}
+
+/* Small screens */
+
+
+.class-detail {
+  scroll-margin-top: 100px;
+}
+
+
+body {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover; /* fills the screen, but can crop */
+}
+
+.banner {
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+
+  position: relative;
+  z-index: 0;
+  background-image: url(images/d0708830-c494-4ad2-8501-c336fa94d120.jpg);
+  background-repeat: no-repeat;
+  background-position: center top; /* adjust where the image sits */
+  background-size: contain; /* keeps full image visible, no cropping */
+  background-attachment: fixed;
+  background-color: #111;
+}
+
+.banner .slider {
+  position: absolute;
+  width: 200px;
+  height: 250px;
+  top: 10%;
+  left: calc(50% - 100px);
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+  animation: autoRun 20s linear infinite;
+  z-index: 21;
+}
+
+@keyframes autoRun {
+  from{
+    transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+  } to {
+    transform: perspective(1000px) rotateX(-16deg) rotateY(360deg);
+  }
+} 
+
+.banner .slider .item {
+  position: absolute;
+  inset: 0 0 0 0;
+  transform:  
+      rotateY(calc(  (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+      translateZ(550px);
+  
+}
+
+
+.banner .slider .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.background-layer {
+  position: absolute;
+  top: 50%;                        /* vertically center behind slider */
+  left: 50%;                       /* horizontally center */
+  transform: translate(-50%, -50%); /* perfect centering */
+  width: 500px;                    /* adjust to match slider size */
+  height: 500px;
+  background-size: contain;        /* clean, no distortion */
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 10;                     /* behind slider but in front of banner */
+  pointer-events: none;            /* doesn't block clicks */
+}
+
+.banner .content {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1400px, 100vw);
+  height: max-content;
+  padding-bottom: 100px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.banner .content h1 {
+  font-family: 'ICA Rubrik Black';
+  font-size: 16em;
+  line-height: 1em;
+  color: #25283B;
+  white-space: nowrap;
+  position: relative;
+}
+
+.banner .content h1::after {
+  position: absolute;
+  inset: 0 0 0 0;
+  content: attr(data-content);
+  z-index: 2;
+  -webkit-text-stroke: 2px #d2d2d2;
+  color: transparent;
+}
+
+.banner .content .model {
+  background-image: url(images/Adobe\ Express\ -\ file.png);
+  width: 100%;
+  height: 75vh;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-size: auto 130%;
+  background-position: top center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Full viewport section with black background */
+/* Full-width section with black background */
+.class-detail {
+  width: 100%;
+  background-color: #111;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+/* Constrain inner content width and center horizontally */
+.class-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header: image left, text right */
+.class-header {
+  display: flex;
+  flex-wrap: wrap; /* allows wrapping on small screens */
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.class-image {
+  width: 310px;      /* fixed width */
+  height: auto;      /* preserve aspect ratio */
+  border-radius: 10px;
+  flex-shrink: 0;
+  object-fit: cover;   /* fills box, keeps aspect ratio */
+  overflow: hidden;    /* ensures rounding is applied */
+  display: block;      /* sometimes fixes flex container quirks */
+}
+
+.class-info {
+  flex: 1; /* take remaining space */
+}
+
+.class-info h2 {
+  font-family: 'ICA Rubrik Black', sans-serif;
+  font-size: 4em;
+  margin-bottom: 15px;
+  color: #FFD700;
+}
+
+.class-info p {
+  margin: 6px 0;
+  font-size: 2em;
+  color: #ccc;
+}
+
+/* Sections below header */
+.class-overview, .class-branch, .class-trivia {
+  margin-bottom: 30px;
+}
+
+.class-overview h3, 
+.class-branch h3, 
+.class-trivia h3 {
+  font-size: 4em;
+  margin-bottom: 12px;
+  color: #FFD700;
+}
+
+.class-overview p, 
+.class-branch ul, 
+.class-trivia ul {
+  font-size: 2em;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.class-branch ul, .class-trivia ul {
+  list-style-type: disc;
+  margin-left: 25px;
+}
+
+
+/* === Responsive Scaling === */
+
+/* ↓ Slight scale down for mid-size screens (Laptops / 1440p / 1080p) */
+@media (max-width: 1500px) {
+
+  .banner .content h1 {
+    font-size: 12em;
+  }
+
+   .background-layer {
+    width: 500px;
+    height: 500px; /* make it smaller on big screens */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat; /* so image doesn't blow up too much */
+  }
+
+  .banner .slider {
+    transform: perspective(1000px) scale(0.9);
+    top: 12%;
+  }
+
+  .banner .content {
+    padding-bottom: 80px;
+  }
+}
+
+/* ↓ More scale down for 900px screens (small desktops & tablets) */
+@media (max-width: 900px) {
+
+  .banner .content {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 60px;
+  }
+
+   .background-layer {
+    height: 70vh; /* slightly taller for tablet sizes */
+    background-size: cover;
+    background-position: center;
+  }
+
+  .banner .content h1 {
+    font-size: 7em;
+  }
+
+  .banner .slider {
+    transform: perspective(800px) scale(0.65);
+    top: 14%;
+    left: calc(50% - 90px);
+  }
+
+  .banner .content .model {
+    background-size: auto 120%;
+  }
+}
+
+/* ↓ Mobile layout (700px and below) */
+@media (max-width: 700px) {
+
+  .banner {
+    height: 85vh;
+  }
+
+  .banner .content h1 {
+    font-size: 4em;
+  }
+
+  .background-layer {
+    height: 90vh; /* phones need more height */
+    background-size: cover;
+    background-position: top center;
+  }
+
+  .banner .slider {
+    transform: perspective(600px) scale(0.45);
+    top: 18%;
+  }
+
+  .banner .content .model {
+    height: 50vh;
+    background-size: auto 100%;
+    background-position: center top;
+  }
+}
+

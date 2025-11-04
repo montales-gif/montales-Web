@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, VErdana, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+}
+
+
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.glass-container {
+  position: relative;
+  width: 380px;
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(255, 238, 0, 0.377);
+  box-shadow: 0 25px 45px rgba(253, 249, 0, 0.24);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.glass-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 251, 0, 0.212);
+  transform: skewX(-3deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.glass-container:hover::before {
+  left: 120%;
+}
+
+.glass-container h2 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+  text-shadow: 0 8px 8px rgba(255, 255, 255, 0.705);
+  transition: all 1s ease;
+}
+
+.glass-container h2:hover {
+  color: rgb(0, 255, 242);
+}
+
+body {
+   display: flex;               
+  justify-content: center;     
+  align-items: center;         
+  min-height: 100vh;
+  background: url(images/21e38358-8128-474d-88ea-d7f79cfc393b.jpg) no-repeat center center fixed;
+  background-size: cover;      
+  animation: gradientBG 15s ease infinite;
+  backdrop-filter: blur(4px);
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.219);
+  border: none;
+  outline: none;
+  border-radius: 35px;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(255, 251, 0, 0.212);
+  transition: all 0.3 ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.712)
+}
+
+.input-group input:focus {
+  background: rgba(255, 255, 255, 0.219);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.input-group label {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.3 ease;
+}
+
+.input-group input:focus + label, 
+.input-group input:valid + label {
+  top: 0;
+  left: 15px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+.remember-forgot label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.remember-forgot input {
+  margin-right: 9px;
+  color: #fff;
+}
+
+.remember-forgot a {
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  outline: none;
+  border-radius: 35px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn:hover {
+  background: rgba(238, 255, 0, 0.692);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 25px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3 ease;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+.banner {
+  position: fixed;   
+  top: 0;            
+  left: 0;           
+  padding: 40px;     
+  z-index: 1000;     
+}
+
+.banner-logo {
+  height: 70px;      
+  width: auto;
+}
+
+
+@media (max-width: 1366px) {
+  body {
+    height: 100%;
+    min-height: 100%;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    background-size: cover;
+  }
+}
